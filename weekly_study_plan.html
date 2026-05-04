@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Study Plan</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #f5f5f0; color: #1a1a1a; padding: 24px 16px; }
+  h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #666; margin-bottom: 20px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .leg { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #555; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+  .tab { padding: 7px 16px; border-radius: 20px; border: 1px solid #ddd; background: #fff; font-size: 13px; cursor: pointer; color: #666; transition: all 0.15s; }
+  .tab.active { background: #534AB7; border-color: #534AB7; color: #fff; font-weight: 600; }
+  .tab:hover:not(.active) { background: #eee; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .day-hdr { margin-bottom: 16px; }
+  .day-hdr h2 { font-size: 20px; font-weight: 600; }
+  .day-hdr p { font-size: 13px; color: #888; margin-top: 2px; }
+  .block { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; display: flex; gap: 14px; align-items: flex-start; }
+  .icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .info .label { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 3px; }
+  .info .title { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+  .info .detail { font-size: 13px; color: #666; line-height: 1.5; }
+  .info .time { font-size: 12px; color: #aaa; margin-top: 5px; }
+  .new .icon { background: #E6F1FB; }
+  .new .label { color: #185FA5; }
+  .rev .icon { background: #EAF3DE; }
+  .rev .label { color: #3B6D11; }
+  .prac .icon { background: #FAEEDA; }
+  .prac .label { color: #854F0B; }
+  .rest .icon { background: #F1EFE8; }
+  .rest .label { color: #5F5E5A; }
+  .tip { background: #f4f3fd; border-left: 3px solid #7F77DD; border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 13px; color: #555; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h1>Weekly Study Plan</h1>
+<p class="subtitle">School / College · 3–4 hrs/day · Balanced mix of new topics, revision & practice</p>
+
+<div class="legend">
+  <div class="leg"><div class="dot" style="background:#378ADD"></div>New topic</div>
+  <div class="leg"><div class="dot" style="background:#639922"></div>Revision</div>
+  <div class="leg"><div class="dot" style="background:#BA7517"></div>Practice</div>
+  <div class="leg"><div class="dot" style="background:#888780"></div>Rest / light</div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="show('mon',this)">Monday</button>
+  <button class="tab" onclick="show('tue',this)">Tuesday</button>
+  <button class="tab" onclick="show('wed',this)">Wednesday</button>
+  <button class="tab" onclick="show('thu',this)">Thursday</button>
+  <button class="tab" onclick="show('fri',this)">Friday</button>
+  <button class="tab" onclick="show('sat',this)">Saturday</button>
+  <button class="tab" onclick="show('sun',this)">Sunday</button>
+</div>
+
+<div id="mon" class="panel active">
+  <div class="day-hdr"><h2>Monday</h2><p>Fresh start — introduce new material</p></div>
+  <div class="block new"><div class="icon">📖</div><div class="info"><div class="label">New Topic</div><div class="title">Subject 1 — read &amp; take notes</div><div class="detail">Tackle the hardest subject while your mind is fresh. Read one chapter/unit and write key points in your own words.</div><div class="time">1.5 hrs</div></div></div>
+  <div class="block prac"><div class="icon">✏️</div><div class="info"><div class="label">Practice</div><div class="title">Subject 1 — attempt examples</div><div class="detail">Work through solved examples or end-of-chapter problems on what you just learned.</div><div class="time">1 hr</div></div></div>
+  <div class="block rev"><div class="icon">🔁</div><div class="info"><div class="label">Revision</div><div class="title">Last week's material — quick review</div><div class="detail">Spend 30 min glancing over notes from the previous week to keep memory fresh.</div><div class="time">30 min</div></div></div>
+  <div class="tip">💡 Tip: Use the Pomodoro method — 25 min focused work, 5 min break. Repeat.</div>
+</div>
+
+<div id="tue" class="panel">
+  <div class="day-hdr"><h2>Tuesday</h2><p>New material + light revision</p></div>
+  <div class="block new"><div class="icon">📖</div><div class="info"><div class="label">New Topic</div><div class="title">Subject 2 — read &amp; summarise</div><div class="detail">Introduce a different subject to keep momentum. Summarise in bullet points after reading.</div><div class="time">1.5 hrs</div></div></div>
+  <div class="block rev"><div class="icon">🔁</div><div class="info"><div class="label">Revision</div><div class="title">Subject 1 — revisit Monday notes</div><div class="detail">Re-read your Monday notes and test yourself using flashcards or self-quizzing.</div><div class="time">1 hr</div></div></div>
+  <div class="block prac"><div class="icon">✏️</div><div class="info"><div class="label">Practice</div><div class="title">Subject 2 — attempt exercises</div><div class="detail">Solve 5–10 practice questions on today's new topic without looking at notes.</div><div class="time">30 min</div></div></div>
+  <div class="tip">💡 Tip: After reading, close the book and write what you remember — this is active recall.</div>
+</div>
+
+<div id="wed" class="panel">
+  <div class="day-hdr"><h2>Wednesday</h2><p>Deep practice day</p></div>
+  <div class="block prac"><div class="icon">✏️</div><div class="info"><div class="label">Practice</div><div class="title">Subject 1 — problem set</div><div class="detail">Do a longer set of problems (past paper questions or assigned exercises) under timed conditions.</div><div class="time">1.5 hrs</div></div></div>
+  <div class="block prac"><div class="icon">✏️</div><div class="info"><div class="label">Practice</div><div class="title">Subject 2 — problem set</div><div class="detail">Same approach for Subject 2. Focus on weak areas identified on Monday–Tuesday.</div><div class="time">1.5 hrs</div></div></div>
+  <div class="tip">💡 Tip: Mark your own work immediately and note every mistake — errors are your best teachers.</div>
+</div>
+
+<div id="thu" class="panel">
+  <div class="day-hdr"><h2>Thursday</h2><p>New topic + consolidation</p></div>
+  <div class="block new"><div class="icon">📖</div><div class="info"><div class="label">New Topic</div><div class="title">Subject 3 — read &amp; annotate</div><div class="detail">Introduce a third subject. Annotate as you read; mark anything confusing for follow-up.</div><div class="time">1.5 hrs</div></div></div>
+  <div class="block rev"><div class="icon">🔁</div><div class="info"><div class="label">Revision</div><div class="title">Subjects 1 &amp; 2 — error review</div><div class="detail">Go through Wednesday's marked mistakes and re-do the ones you got wrong.</div><div class="time">1 hr</div></div></div>
+  <div class="block prac"><div class="icon">✏️</div><div class="info"><div class="label">Practice</div><div class="title">Subject 3 — quick exercises</div><div class="detail">Attempt a few short exercises to test initial understanding of today's new material.</div><div class="time">30 min</div></div></div>
+  <div class="tip">💡 Tip: If something confuses you, write a specific question and look it up before Friday.</div>
+</div>
+
+<div id="fri" class="panel">
+  <div class="day-hdr"><h2>Friday</h2><p>Full revision sweep</p></div>
+  <div class="block rev"><div class="icon">🔁</div><div class="info"><div class="label">Revision</div><div class="title">All subjects — summary sheets</div><div class="detail">Write one A4 summary sheet per subject covering the week's key concepts, formulas, and vocab.</div><div class="time">1.5 hrs</div></div></div>
+  <div class="block prac"><div class="icon">✏️</div><div class="info"><div class="label">Practice</div><div class="title">Mixed subject quiz</div><div class="detail">Take a self-made or online quiz mixing all three subjects. Simulate exam conditions.</div><div class="time">1 hr</div></div></div>
+  <div class="block rev"><div class="icon">🔁</div><div class="info"><div class="label">Revision</div><div class="title">Clarify open questions</div><div class="detail">Resolve anything marked as confusing during the week. Use textbooks, notes, or search.</div><div class="time">30 min</div></div></div>
+  <div class="tip">💡 Tip: End each Friday knowing your summary sheets are done — weekend revision becomes much easier.</div>
+</div>
+
+<div id="sat" class="panel">
+  <div class="day-hdr"><h2>Saturday</h2><p>Lighter day — consolidate &amp; prep</p></div>
+  <div class="block prac"><div class="icon">✏️</div><div class="info"><div class="label">Practice</div><div class="title">Past paper / mock test</div><div class="detail">Attempt one full past paper or mock test (one subject). Time yourself strictly.</div><div class="time">1.5 hrs</div></div></div>
+  <div class="block rev"><div class="icon">🔁</div><div class="info"><div class="label">Revision</div><div class="title">Review &amp; mark the mock</div><div class="detail">Mark your answers and categorise errors — concept gap, careless mistake, or time issue.</div><div class="time">45 min</div></div></div>
+  <div class="block rest"><div class="icon">🌿</div><div class="info"><div class="label">Light</div><div class="title">Plan next week</div><div class="detail">Spend 15 min deciding which topics to cover next week. Rest for the remainder of the day.</div><div class="time">15 min</div></div></div>
+  <div class="tip">💡 Tip: Reward yourself after the mock — the brain learns better when effort is followed by a break.</div>
+</div>
+
+<div id="sun" class="panel">
+  <div class="day-hdr"><h2>Sunday</h2><p>Rest &amp; light reading only</p></div>
+  <div class="block rev"><div class="icon">🔁</div><div class="info"><div class="label">Revision</div><div class="title">Flip through summary sheets</div><div class="detail">A passive 20–30 min read-through of the week's summary sheets — no active work needed.</div><div class="time">30 min</div></div></div>
+  <div class="block rest"><div class="icon">🌿</div><div class="info"><div class="label">Rest</div><div class="title">Full recharge</div><div class="detail">Sleep, exercise, socialise. A rested brain retains information far better than an exhausted one.</div><div class="time">Rest of day</div></div></div>
+  <div class="tip">💡 Tip: Sleep is when your brain consolidates memory — protect at least 7–8 hours tonight before Monday.</div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
